@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>R.K Premium Furniture | Jodhpur</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        /* --- HYBRID THEME --- */
+        :root{
+            --bg-body: #fdfdfd;      /* Light body background */
+            --bg-card: #ffffff;      /* White cards */
+            --text-main: #111111;    /* Dark text for content */
+            --text-muted: #666666;
+            --accent: #d4af37;       /* Gold Accent for Premium feel */
+            --accent-blue: #3b82f6;  /* Blue for buttons */
+            --radius: 8px;
+        }
+        *{box-sizing:border-box}
+        html{scroll-behavior: smooth;}
+        body{
+            margin:0; font-family:'Inter', sans-serif; 
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            overflow-x: hidden;
+            width: 100%;
+        }
+        a{text-decoration:none; color:inherit; transition: 0.3s;}
+        img{max-width:100%; display:block}
+
+        /* NAVIGATION */
+        .nav{
+            position:absolute; top:0; width:100%; z-index:100; 
+            background: linear-gradient(to bottom, rgba(0,0,0,0.9), transparent);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        .nav-inner{
+            max-width:1400px; margin:auto; padding:20px; 
+            display:flex; align-items:center; justify-content:space-between; flex-wrap: wrap; gap: 15px;
+        }
+        .brand{
+            font-weight:900; font-size:24px; color: #fff;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+            letter-spacing: 1px;
+            white-space: nowrap;
+        }
+        
+        .cat-links{
+            display:flex; gap:20px; overflow-x: auto; padding-bottom: 5px; scrollbar-width: none;
+            flex-grow: 1; justify-content: center; /* Center links */
+            -webkit-overflow-scrolling: touch; /* Smooth scroll on mobile */
+        }
+        .cat-links::-webkit-scrollbar {display: none;}
+        
+        .cat-links a {
+            font-size: 14px; font-weight: 600; white-space: nowrap; color: rgba(255,255,255,0.9);
+            padding: 5px 0; cursor: pointer;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.8);
+            position: relative;
+        }
+        .cat-links a:hover {color: var(--accent);}
+        
+        /* Utility Buttons Area */
+        .nav-utils {
+            display:flex; gap:10px; align-items:center;
+        }
+
+        .nav-btn {
+            background: transparent; border: none;
+            font-size: 13px; font-weight: 600; color: white;
+            cursor: pointer; padding: 8px 10px;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.8);
+        }
+        .nav-btn:hover {color: var(--accent);}
+        
+        .btn-call{
+            padding:8px 20px; border-radius:30px; 
+            background: var(--accent); 
+            color: black; font-weight:700; font-size: 13px;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
+            white-space: nowrap;
+        }
+        .btn-call:hover {background: #fff;}
+
+        /* HERO SECTION */
+        .hero{
+            position: relative;
+            height: 85vh; 
+            min-height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center; 
+            background: #000;
+            overflow: hidden;
+        }
+        
+        .hero-video {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            object-fit: cover;
+            z-index: 1;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.4);
+            z-index: 2;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 3;
+            padding: 20px;
+            width: 100%;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        /* --- 3D WHITE TEXT FOR TITLE --- */
+        .hero h1{
+            font-size: 68px; 
+            margin: 0 0 20px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            line-height: 1.1;
+            
+            /* Pure White Color */
+            color: #ffffff; 
+            
+            /* 3D Dark Shadow Effect */
+            text-shadow: 
+                1px 1px 0 #555,
+                2px 2px 0 #444,
+                3px 3px 0 #333,
+                4px 4px 0 #222,
+                5px 5px 0 #111,
+                6px 6px 0 #000,
+                8px 8px 15px rgba(0,0,0,0.8);
+        }
+        
+        /* --- 3D WHITE TEXT FOR SUBTITLE --- */
+        .hero p{
+            font-size: 20px; 
+            font-weight: 700;
+            max-width: 800px; margin: auto;
+            
+            /* Pure White Color */
+            color: #ffffff;
+            
+            /* Clean 3D Shadow */
+            text-shadow: 
+                1px 1px 0 #000,
+                2px 2px 4px rgba(0,0,0,0.8);
+                
+            /* Removed Background Box */
+            background: transparent;
+            border: none;
+            padding: 0;
+            backdrop-filter: none;
+        }
+
+        @keyframes fadeInUp {
+            from {opacity:0; transform:translateY(30px);}
+            to {opacity:1; transform:translateY(0);}
+        }
+
+        /* SECTIONS */
+        .category-section{padding: 60px 20px; max-width: 1400px; margin: auto;}
+        .sec-header {
+            display:flex; justify-content:space-between; align-items:end;
+            margin-bottom: 30px; border-bottom: 2px solid #eee; padding-bottom: 15px;
+        }
+        .sec-title{
+            font-size: 32px; margin: 0; color: #111;
+            font-weight: 800; letter-spacing: -1px;
+        }
+
+        /* GRID & CARDS */
+        .grid{display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px;}
+        .card{
+            background: var(--bg-card); 
+            border-radius: var(--radius); overflow: hidden; 
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid #f0f0f0;
+        }
+        .card:hover{
+            transform: translateY(-5px); 
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+        
+        .img-box{height: 250px; width: 100%; background: #f5f5f5; overflow: hidden; cursor: pointer;}
+        .img-box img{width: 100%; height: 100%; object-fit: cover; transition: 0.6s ease;}
+        .card:hover img{transform: scale(1.08);}
+
+        .info{padding: 20px;}
+        .p-name{font-size: 18px; font-weight: 700; margin: 0 0 5px; color: #111;}
+        .p-desc{font-size: 13px; color: var(--text-muted); margin-bottom: 10px; line-height: 1.4;}
+        .p-price{font-size: 20px; font-weight: 800; color: var(--accent-blue);}
+
+        /* MODALS */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.9); z-index: 2000;
+            display: none; justify-content: center; align-items: center;
+            padding: 10px; opacity: 0; transition: opacity 0.3s;
+            backdrop-filter: blur(5px);
+        }
+        .modal-overlay.active {display: flex; opacity: 1;}
+        
+        .modal-box {
+            background: #fff; border-radius: 16px;
+            width: 100%; max-width: 600px; max-height: 90vh;
+            overflow-y: auto; position: relative;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+            transform: scale(0.95); transition: transform 0.3s;
+        }
+        .modal-overlay.active .modal-box {transform: scale(1);}
+
+        .close-modal {
+            position: absolute; top: 15px; right: 20px; font-size: 32px; 
+            color: #555; cursor: pointer; z-index: 10; font-weight: bold;
+        }
+        .close-modal:hover {color: #000;}
+
+        .contact-content {padding: 30px 20px; text-align: center;}
+        .c-row {margin-bottom: 15px; border-bottom: 1px solid #eee; padding-bottom: 10px;}
+        .c-label {color: #888; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; font-weight: 700;}
+        .c-val {color: #000; font-size: 16px; margin-top: 5px; display: block; font-weight: 600;}
+        
+        /* Map Styles */
+        .gmb-map {
+            width: 100%;
+            height: 250px;
+            border: 0;
+            border-radius: 12px;
+            margin-top: 15px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .reviews-content {padding: 20px;}
+        .review-item {
+            background: #f9f9f9; padding: 15px; border-radius: 12px; margin-bottom: 15px;
+            border-left: 4px solid var(--accent);
+        }
+        .r-name {font-weight: 800; color: #000;}
+        .r-text {font-size: 14px; color: #555; margin-top: 5px; font-style: italic;}
+        .r-star {color: #fbbf24; font-size: 12px;}
+
+        .img-modal-content {
+            background: transparent; border: none; box-shadow: none; 
+            display: flex; justify-content: center; align-items: center;
+        }
+        .img-modal-content img {
+            max-width: 100%; max-height: 80vh; border-radius: 8px;
+            box-shadow: 0 0 30px rgba(0,0,0,0.8);
+        }
+
+        /* MOBILE OPTIMIZATIONS */
+        @media(max-width: 768px){
+            .nav-inner {
+                flex-direction: column; 
+                padding: 15px 10px;
+                gap: 15px;
+            }
+            .brand {font-size: 22px;}
+            
+            /* Scrollable Menu for Mobile */
+            .cat-links {
+                width: 100%; 
+                justify-content: flex-start; 
+                padding-bottom: 10px;
+            }
+            
+            .nav-utils {
+                width: 100%; justify-content: center;
+                border-top: 1px solid rgba(255,255,255,0.1);
+                padding-top: 10px;
+            }
+
+            .hero h1{
+                font-size: 42px; 
+                text-shadow: 
+                    1px 1px 0 #555,
+                    2px 2px 0 #333,
+                    4px 4px 5px rgba(0,0,0,0.5);
+            }
+            .hero p{
+                font-size: 16px; 
+                width: 90%;
+            }
+            .hero {height: 70vh;}
+
+            .category-section {padding: 40px 15px;}
+            .sec-header {flex-direction: column; align-items: flex-start; gap: 5px;}
+            .sec-title {font-size: 28px;}
+            
+            .grid {grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));}
+            
+            .modal-box {width: 95%; max-height: 85vh;}
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="nav">
+        <div class="nav-inner">
+            <div class="brand">R.K PREMIUM</div>
+            
+            <div class="cat-links">
+                <a href="#bedroom">Bedroom</a>
+                <a href="#sofa">Sofa</a>
+                <a href="#dining">Dining</a>
+                <a href="#wardrobe">Wardrobe</a>
+                <a href="#coffee">Coffee Tables</a>
+                <a href="#tv">TV Units</a>
+                <a href="#chairs">Chairs</a>
+                <a href="#bookshelf">Bookshelves</a>
+            </div>
+
+            <div class="nav-utils">
+                <button class="nav-btn" onclick="openModal('reviews-modal')">Reviews</button>
+                <button class="nav-btn" onclick="openModal('contact-modal')" style="border:1px solid rgba(255,255,255,0.5); border-radius:20px;">Contact</button>
+                <a href="tel:+916376458422" class="btn-call">Call Rehan Khan</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <video class="hero-video" autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1618220179428-22790b461013?auto=format&fit=crop&w=1920&q=80">
+            <source src="https://videos.pexels.com/video-files/7578546/7578546-hd_1920_1080_30fps.mp4" type="video/mp4">
+            <source src="https://videos.pexels.com/video-files/7043833/7043833-hd_1920_1080_30fps.mp4" type="video/mp4">
+            Your browser does not support HTML5 video.
+        </video>
+
+        <div class="hero-overlay"></div>
+
+        <div class="hero-content">
+            <h1>R.K Premium Furniture</h1>
+            <p>Jodhpur's Finest Custom Wood Furniture.</p>
+        </div>
+    </section>
+
+    <div id="bedroom" class="category-section">
+        <div class="sec-header"><h2 class="sec-title">Bedroom Collection</h2></div>
+        <div class="grid" id="grid-bedroom"></div>
+    </div>
+
+    <div id="sofa" class="category-section">
+        <div class="sec-header"><h2 class="sec-title">Luxury Sofa Sets</h2></div>
+        <div class="grid" id="grid-sofa"></div>
+    </div>
+
+    <div id="dining" class="category-section">
+        <div class="sec-header"><h2 class="sec-title">Dining Tables</h2></div>
+        <div class="grid" id="grid-dining"></div>
+    </div>
+
+    <div id="wardrobe" class="category-section">
+        <div class="sec-header"><h2 class="sec-title">Sliding Wardrobes</h2></div>
+        <div class="grid" id="grid-wardrobe"></div>
+    </div>
+
+    <div id="coffee" class="category-section">
+        <div class="sec-header"><h2 class="sec-title">Coffee Tables</h2></div>
+        <div class="grid" id="grid-coffee"></div>
+    </div>
+    
+    <div id="tv" class="category-section">
+        <div class="sec-header"><h2 class="sec-title">TV Consoles</h2></div>
+        <div class="grid" id="grid-tv"></div>
+    </div>
+    
+    <div id="chairs" class="category-section">
+        <div class="sec-header"><h2 class="sec-title">Premium Chairs</h2></div>
+        <div class="grid" id="grid-chairs"></div>
+    </div>
+    
+    <div id="bookshelf" class="category-section">
+        <div class="sec-header"><h2 class="sec-title">Bookshelves</h2></div>
+        <div class="grid" id="grid-bookshelf"></div>
+    </div>
+
+    <footer style="text-align:center; padding:40px 20px; color:#666; background:#f0f0f0; border-top:1px solid #e5e5e5;">
+        <h2 style="margin:0 0 20px; color:#333;">R.K Premium Furniture</h2>
+        <p>Expert Craftsmanship from Jodhpur.</p>
+        <div style="max-width: 600px; margin: 30px auto;">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3576.766345638513!2d73.02986877609204!3d26.299092477018315!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39418d184511598f%3A0xc6c7689104b7864!2sShip%20House%2C%20Paota%2C%20Jodhpur%2C%20Rajasthan!5e0!3m2!1sen!2sin!4v1709405200000!5m2!1sen!2sin" 
+            width="100%" height="250" style="border:0; border-radius:12px;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+        <p style="margin-top:30px; font-size:13px;">© 2026 R.K Premium Furniture. Designed by Rehan Khan.</p>
+    </footer>
+
+    <div id="contact-modal" class="modal-overlay" onclick="closeModal(event, 'contact-modal')">
+        <div class="modal-box">
+            <span class="close-modal" onclick="forceClose('contact-modal')">×</span>
+            <div class="contact-content">
+                <h2 style="color:#000; margin-top:0;">Contact Us</h2>
+                <div class="c-row"><span class="c-label">Business Name</span><span class="c-val">Rehan Khan</span></div>
+                <div class="c-row"><span class="c-label">Phone</span><a href="tel:+916376458422" class="c-val" style="color:var(--accent-blue);">+91 6376458422</a></div>
+                <div class="c-row"><span class="c-label">Email</span><span class="c-val">rehankhanseo11@gmail.com</span></div>
+                <div class="c-row"><span class="c-label">Location</span><span class="c-val" style="font-size:16px; line-height:1.5;">Gali No. 2, Behind Kyamkhani Hostel,<br>Ship House, Bharat Colony,<br>Jodhpur, Rajasthan.</span></div>
+                
+                <div class="c-row" style="border:none; padding-bottom:0;">
+                    <span class="c-label">Find Us on Map</span>
+                    <iframe class="gmb-map" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3576.766345638513!2d73.02986877609204!3d26.299092477018315!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39418d184511598f%3A0xc6c7689104b7864!2sShip%20House%2C%20Paota%2C%20Jodhpur%2C%20Rajasthan!5e0!3m2!1sen!2sin!4v1709405200000!5m2!1sen!2sin" 
+                    allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+                
+                <div class="c-row" style="border:none; margin-top:20px;"><span class="c-label">Working Hours</span><span class="c-val" style="font-size:16px;">Mon – Sat: 10:00 AM – 6:00 PM<br><span style="color:#ef4444">Sunday Closed</span></span></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="reviews-modal" class="modal-overlay" onclick="closeModal(event, 'reviews-modal')">
+        <div class="modal-box">
+            <span class="close-modal" onclick="forceClose('reviews-modal')">×</span>
+            <div class="reviews-content">
+                <h2 style="color:#000; text-align:center; margin-bottom:30px;">Customer Reviews</h2>
+                <div id="reviews-container"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="img-modal" class="modal-overlay" onclick="closeModal(event, 'img-modal')">
+        <div class="modal-box img-modal-content">
+            <span class="close-modal" onclick="forceClose('img-modal')" style="color:white; top:10px; right:30px;">×</span>
+            <img id="popup-img" src="" alt="Product">
+        </div>
+    </div>
+
+    <script>
+        const products = {
+            bedroom: [
+                {n: "Royal Teak Bed", p: "₹48,000", i: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSRjuvukWRrzEtsaCbiRrB17rYbbLvwuYtneQ&s"},
+                {n: "Luxury Panel Bed", p: "₹55,000", i: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQSTyXI5Bu1WnTGGlj46WTpoNNJMYH8R2yCOQ&s"},
+                {n: "Classic Wood Bed", p: "₹45,000", i: "https://images.unsplash.com/photo-1540518614846-7eded433c457?auto=format&fit=crop&w=600&q=80"},
+                {n: "Modern King Bed", p: "₹42,000", i: "https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&w=600&q=80"},
+                {n: "Poster Bed", p: "₹60,000", i: "https://www.insaraf.com/cdn/shop/products/Jodhpur.jpg?v=1557067875"},
+                {n: "Storage Queen Bed", p: "₹38,000", i: "https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?auto=format&fit=crop&w=600&q=80"},
+            ],
+            sofa: [
+                {n: "L-Shape Luxury Sofa", p: "₹65,000", i: "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=600&q=80"},
+                {n: "Chesterfield Sofa", p: "₹55,000", i: "https://images.unsplash.com/photo-1550226891-ef816aed4a98?auto=format&fit=crop&w=600&q=80"},
+                {n: "Modern Grey 3-Seater", p: "₹40,000", i: "https://images.unsplash.com/photo-1493663284031-b7e3aefcae8e?auto=format&fit=crop&w=600&q=80"},
+                {n: "Velvet Blue Sofa", p: "₹48,000", i: "https://images.unsplash.com/photo-1484101403633-562f891dc89a?auto=format&fit=crop&w=600&q=80"},
+                {n: "Corner Sectional", p: "₹70,000", i: "https://images.unsplash.com/photo-1567016432779-094069958ea5?auto=format&fit=crop&w=600&q=80"},
+                {n: "Wooden Sofa Set", p: "₹35,000", i: "https://images.unsplash.com/photo-1540574163026-643ea20ade25?auto=format&fit=crop&w=600&q=80"},
+                {n: "Royal Gold Sofa", p: "₹90,000", i: "https://images.unsplash.com/photo-1560448204-603b3fc33ddc?auto=format&fit=crop&w=600&q=80"},
+                {n: "Sofa Cum Bed", p: "₹45,000", i: "https://images.unsplash.com/photo-1512212621149-107ffe572d2f?auto=format&fit=crop&w=600&q=80"}
+            ],
+            dining: [
+                {n: "6-Seater Teak Set", p: "₹42,000", i: "https://images.unsplash.com/photo-1617806118233-18e1de247200?auto=format&fit=crop&w=600&q=80"},
+                {n: "Marble Top Table", p: "₹55,000", i: "https://images.unsplash.com/photo-1577140917170-285929fb55b7?auto=format&fit=crop&w=600&q=80"},
+                {n: "Industrial Dining", p: "₹38,000", i: "https://images-cdn.ubuy.co.in/6825967f86f38c769500eb75-montary-7-piece-dining-room-set-modern.jpg"},
+                {n: "Round Family Table", p: "₹35,000", i: "https://images.unsplash.com/photo-1533090368676-1fd25485db88?auto=format&fit=crop&w=600&q=80"},
+                {n: "Glass Dining Set", p: "₹40,000", i: "https://www.royaloakindia.com/media/catalog/product/7/_/7_copy_6.jpg"},
+                {n: "Royal Carved Dining", p: "₹65,000", i: "https://images.unsplash.com/photo-1604578762246-41134e37f9cc?auto=format&fit=crop&w=600&q=80"},
+                {n: "Modern White Set", p: "₹45,000", i: "https://m.media-amazon.com/images/I/719lCk+SNAL._AC_UF894,1000_QL80_.jpg"},
+                {n: "Folding Dining Table", p: "₹22,000", i: "https://www.junco.in/cdn/shop/files/1_e32375f3-9f7b-4122-a5c6-0ff447801c1c.jpg?v=1764660134&width=533"}
+            ],
+            wardrobe: [
+                {n: "Sliding Mirror Wardrobe", p: "₹55,000", i: "https://images.unsplash.com/photo-1595428774223-ef52624120d2?auto=format&fit=crop&w=600&q=80"},
+                {n: "3-Door Teak Almirah", p: "₹45,000", i: "https://images.unsplash.com/photo-1558997519-83ea9252edf8?auto=format&fit=crop&w=600&q=80"},
+                {n: "Walk-in Closet Style", p: "₹80,000", i: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRaK-UgVoVJ6ZdJ39S_HErR_HTWu6Y-KWh7Og&s"},
+                {n: "Glass Front Wardrobe", p: "₹60,000", i: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRWVsWdCzeFXa-QsJ4wDbuRAT1_lGlEXi2pKg&s"},
+                {n: "Minimalist Wardrobe", p: "₹30,000", i: "https://i.pinimg.com/736x/b2/d4/51/b2d451de31198e6b3e35b87dde5b7c9d.jpg"},
+            ],
+            coffee: [
+                {n: "Glass Top Coffee Table", p: "₹12,000", i: "https://images.unsplash.com/photo-1533090481720-856c6e3c1fdc?auto=format&fit=crop&w=600&q=80"},
+                {n: "Nested Tables (Set)", p: "₹15,000", i: "https://5.imimg.com/data5/SELLER/Default/2022/10/MM/GU/KU/137984626/25-500x500.png"},
+                {n: "Rustic Log Table", p: "₹18,000", i: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQYiHeLMedlnN4irIY30ztwgbFhzSNJjG9a-A&s"},
+                {n: "Modern Round Table", p: "₹9,500", i: "https://images.unsplash.com/photo-1615873968403-89e068629265?auto=format&fit=crop&w=600&q=80"},
+                {n: "Industrial Cart Table", p: "₹16,000", i: "https://images.unsplash.com/photo-1581428982868-e410dd047a90?auto=format&fit=crop&w=600&q=80"},
+                {n: "Marble Center Table", p: "₹22,000", i: "https://images.unsplash.com/photo-1604578762246-41134e37f9cc?auto=format&fit=crop&w=600&q=80"},
+                {n: "Square Storage Table", p: "₹14,000", i: "https://images.unsplash.com/photo-1499933374294-4584851497cc?auto=format&fit=crop&w=600&q=80"},
+                {n: "Black Metal Table", p: "₹8,000", i: "https://ikiru.in/cdn/shop/products/buy-center-table-wood-and-black-metal-center-table-or-coffee-table-for-living-room-by-the-home-dekor-on-ikiru-online-store-2.jpg?v=1739198571&width=1500"},
+                {n: "Classic Teak Table", p: "₹11,000", i: "https://images.unsplash.com/photo-1560185127-6ed189bf02f4?auto=format&fit=crop&w=600&q=80"},
+                {n: "Geometric Wood Table", p: "₹13,000", i: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRKOk2SCytYAqGFca6ghBcobgMcOPeN7t0XYA&s"}
+            ],
+            tv: [
+                {n: "Floating TV Console", p: "₹15,000", i: "https://images-cdn.ubuy.co.in/6349ac9ebbd5ff066d7c8478-led-floating-tv-stand-wall-mounted-media.jpg"},
+                {n: "Low Profile Unit", p: "₹18,000", i: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRjF2hh7WpCy1r46h4OKZYX_UQDREBYSSDQgw&s"},
+                {n: "Wall Mounted Unit", p: "₹22,000", i: "https://woodentwist.com/cdn/shop/products/AFR7360_Final.jpg?v=1743276909"},
+            ],
+            chairs: [
+                {n: "Accent Armchair", p: "₹12,500", i: "https://images.unsplash.com/photo-1592078615290-033ee584e267?auto=format&fit=crop&w=600&q=80"},
+                {n: "Modern Rocking Chair", p: "₹15,000", i: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT3sOOeq9QBvlkYEsmNMNpB904RAcW7HkQ7qw&s"},
+                {n: "Leather Office Chair", p: "₹20,000", i: "https://images.unsplash.com/photo-1580480055273-228ff5388ef8?auto=format&fit=crop&w=600&q=80"},
+                {n: "Velvet Lounge Chair", p: "₹18,000", i: "https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?auto=format&fit=crop&w=600&q=80"},
+                {n: "Wingback Chair", p: "₹22,000", i: "https://images.unsplash.com/photo-1617364852223-75f57e78dc96?auto=format&fit=crop&w=600&q=80"},
+                {n: "Folding Garden Chair", p: "₹4,500", i: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSakCBHqjKdN6puWyOS4S-0SVfv0RON7x5cfw&s"},
+                {n: "Bean Bag Lounger", p: "₹3,500", i: "https://images.unsplash.com/photo-1551298370-9d3d53740c72?auto=format&fit=crop&w=600&q=80"},
+                {n: "Metal Industrial Chair", p: "₹5,000", i: "https://i0.wp.com/handicraftpoint.com/wp-content/uploads/2023/09/Metal-Powder-Coated-Cafe-Chair.jpg"},
+                {n: "High Back Throne", p: "₹28,000", i: "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=600&q=80"}
+            ],
+            // STRICTLY BOOKSHELVES ONLY
+            bookshelf: [
+                {n: "Ladder Bookshelf", p: "₹12,000", i: "https://images.unsplash.com/photo-1594620302200-9a762244a156?auto=format&fit=crop&w=600&q=80"},
+                {n: "Wall Mounted Shelf", p: "₹8,000", i: "https://homeedge.co.in/cdn/shop/files/Wallshelf2part1.png?v=1740995355"},
+                {n: "Geometric Bookcase", p: "₹18,000", i: "https://images-cdn.ubuy.co.in/6900df7d20a9f406c103bf4c-5-tier-geometric-bookcase-s-shaped.jpg"},
+                {n: "Classic Teak Library", p: "₹35,000", i: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQF-OKawyNRJClVUegUsHxtereZmEfOCDcykQ&s"},
+                {n: "Industrial Pipe Shelf", p: "₹14,000", i: "https://m.media-amazon.com/images/I/71EJuS-zjZS._AC_UF894,1000_QL80_.jpg"},
+                {n: "Corner Bookshelf", p: "₹10,000", i: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQA-q3wuIJjLSWU4CeTBuY45DGvSd6_XagZUQ&s"},
+                {n: "Open Back Shelf", p: "₹16,000", i: "https://files.ekmcdn.com/ronzfurniture/images/alida-open-back-room-divider-white-and-oak-bookcase-0f2252a-9140-1-p.jpg"},
+                {n: "Narrow Tower Shelf", p: "₹9,000", i: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTDj-i_RIW2PAOnuVBzncD5silTIylybkW-_A&s"},
+                {n: "Floating Shelves", p: "₹5,000", i: "https://images-cdn.ubuy.co.in/6937d061b6ed290895066f73-fixwal-floating-shelves-for-wall-rustic.jpg"}
+            ]
+        };
+
+        const reviews = [
+            {n: "Rajesh Kumar", t: "Bhut hi badhiya sofa banaya bhai ne. Quality ek number hai.", s: "★★★★★"},
+            {n: "Amit Singh", t: "The finishing of the wardrobe is excellent. Highly recommended.", s: "★★★★★"},
+            {n: "Vikram Rathore", t: "Great price and solid wood used. Delivery was on time.", s: "★★★★☆"},
+            {n: "Sunita Devi", t: "Maine double bed order kiya tha, jaisa photo me dikhaya waisa hi bana.", s: "★★★★★"},
+            {n: "Md. Sameer", t: "Rehan bhai ka kaam bahut safai ka hai. Fully satisfied.", s: "★★★★★"},
+            {n: "Rahul Joshi", t: "Good service. The dining table looks premium in my hall.", s: "★★★★☆"},
+            {n: "Priya Sharma", t: "Design samajhne me expert hain. Customization perfect ki.", s: "★★★★★"},
+            {n: "Imran Khan", t: "Ship house area me best furniture shop. Mazboot kaam.", s: "★★★★★"},
+            {n: "Deepak Gehlot", t: "Value for money. The polish quality is long lasting.", s: "★★★★★"},
+            {n: "Anil Bishnoi", t: "Nice behavior and professional work.", s: "★★★★☆"},
+            {n: "Suresh Prajapat", t: "Bed bahut strong banaya hai, pure sagwan wood me.", s: "★★★★★"},
+            {n: "Pooja Mehta", t: "Looking royal in my living room. Thanks R.K Furniture.", s: "★★★★★"},
+            {n: "Arjun Singh", t: "Bookshelf ki fitting ekdum accurate thi.", s: "★★★★☆"},
+            {n: "Wasim Akram", t: "Bhai ne time se delivery di aur rate bhi sahi lagaya.", s: "★★★★★"},
+            {n: "Kavita Soni", t: "Dressing table ka mirror work bahut sundar hai.", s: "★★★★★"},
+            {n: "Ravi Verma", t: "Chair bahut comfortable hai. Finishing achi hai.", s: "★★★★☆"},
+            {n: "Manish Agarwal", t: "Best place for custom furniture in Jodhpur.", s: "★★★★★"},
+            {n: "Dinesh Choudhary", t: "Sofa ka kapda aur foam dono badhiya quality ka hai.", s: "★★★★★"},
+            {n: "Neha Gupta", t: "Wardrobe me space management bahut acha kiya.", s: "★★★★☆"},
+            {n: "Sanjay Parihar", t: "Kaam me safai hai aur behavior bhi acha hai.", s: "★★★★★"}
+        ];
+
+        function renderCategory(catId, items) {
+            const container = document.getElementById(`grid-${catId}`);
+            if(!container) return;
+            items.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.innerHTML = `
+                    <div class="img-box" onclick="openImgModal('${item.i}')">
+                        <img src="${item.i}" alt="${item.n}">
+                    </div>
+                    <div class="info">
+                        <h3 class="p-name">${item.n}</h3>
+                        <div class="p-desc">Premium finish. Custom polish available.</div>
+                        <div class="p-price">${item.p}</div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+        Object.keys(products).forEach(key => renderCategory(key, products[key]));
+
+        const revContainer = document.getElementById('reviews-container');
+        reviews.forEach(r => {
+            const div = document.createElement('div');
+            div.className = 'review-item';
+            div.innerHTML = `
+                <div style="display:flex; justify-content:space-between;">
+                    <span class="r-name">${r.n}</span>
+                    <span class="r-star">${r.s}</span>
+                </div>
+                <div class="r-text">"${r.t}"</div>
+            `;
+            revContainer.appendChild(div);
+        });
+
+        function openModal(id) { document.getElementById(id).classList.add('active'); }
+        function openImgModal(src) { document.getElementById('popup-img').src = src; openModal('img-modal'); }
+        function forceClose(id) { document.getElementById(id).classList.remove('active'); }
+        function closeModal(e, id) { if(e.target.id === id) forceClose(id); }
+    </script>
+</body>
+</html>
